@@ -29,8 +29,7 @@ import epics
 from PySide6.QtCore import QObject, QRunnable, QThreadPool, QTimer, Slot, Signal
 
 from statistics_lib.statistics import calculateAvgErr
-from .lace_scl_wizard_harmonic_fitting_lib import fitCosineFunc, fitHarmonicData
-
+from harmonic_analysis_lib.harmonic_fitting_lib import fitCosineFunc,fitHarmonicData
 #------------------------------------------------------------------------
 #           Auxiliary SCAN classes and functions
 #------------------------------------------------------------------------   
