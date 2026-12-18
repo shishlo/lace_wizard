@@ -1,3 +1,7 @@
+"""
+Auxiliary functions for harmonics analysys based of the LSQM method. 
+"""
+
 import numpy as np
 import time
 
@@ -79,7 +83,7 @@ def two_harmonics_analysis(x_deg_arr, y_arr):
   
     return {
         "params": {
-            "baseline_c0": c0,
+            "baseline": c0,
             "A1": A1,
             "phi1_deg": phi1_deg,
             "A2": A2,
@@ -92,6 +96,12 @@ def two_harmonics_analysis(x_deg_arr, y_arr):
     }
 
 def one_harmonic_analysis(x_deg_arr , y_arr):
+    """
+    Fits a 1st harmonic cosine model with a baseline to 360-deg periodic data
+    and finds exact extrema and zero-derivative points.
+    Final parameters for the function:
+    b + A*cos(x - phase)
+    """
     x_deg = np.asarray(x_deg_arr, dtype=float)
     y = np.asarray(y_arr, dtype=float)
 
@@ -166,7 +176,7 @@ if __name__ == "__main__":
     
     p = results["params"]
     print(
-        f"Fitted Model: y = {p['baseline_c0']:.3f} + {p['A1']:.3f}*cos(x -"
+        f"Fitted Model: y = {p['baseline']:.3f} + {p['A1']:.3f}*cos(x -"
         f" {p['phi1_deg']:.2f}°) + {p['A2']:.3f}*cos(2*(x - {p['phi2_deg']:.2f}°))"
     )
     print(
